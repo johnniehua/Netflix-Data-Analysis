@@ -1,52 +1,71 @@
-# Datasheet: What Makes a Netflix Show a Hit? 6,000 Titles
+# 📊 Datenblatt – Netflix Data Analysis
 
-## Motivation
+## 1. Allgemeine Informationen
 
-**What is this dataset for?**
-Practicing classification, regression and exploratory analysis on streaming-service series, movies and documentaries. Primary target `top10_hit`; secondary target `views_28d_m`.
+| Eigenschaft | Beschreibung |
+|---|---|
+| Datensatz | What Makes a Netflix Show a Hit? |
+| Quelle | Kaggle |
+| Umfang | 6.000 Titel |
+| Anzahl der Variablen | 21 |
+| Datentyp | Synthetischer Datensatz |
+| Verwendungszweck | Explorative Datenanalyse und Datenvisualisierung |
 
-**Why was it created?**
-Many public tabular datasets lack a clean target or are full of missing values. This one is complete, documented and leakage-aware.
+**Datenquelle:** [Kaggle – What Makes a Netflix Show a Hit?](https://www.kaggle.com/datasets/vedauv/what-makes-a-netflix-show-a-hit-6000-titles)
 
-## Composition
+## 2. Beschreibung der Variablen
 
-**What do the instances represent?**
-Each row is one synthetic streaming title. No real entities are described.
+Der Datensatz enthält 21 Variablen, die verschiedene Eigenschaften der Netflix-Titel beschreiben.
 
-**How many instances?** 6,000
+| Variable | Beschreibung |
+|---|---|
+| `title_id` | Eindeutige Identifikationsnummer des Titels |
+| `title` | Name des Films, der Serie oder Dokumentation |
+| `content_type` | Art des Inhalts (Film, Serie oder Dokumentation) |
+| `genre` | Genre des Titels |
+| `country_of_origin` | Herkunftsland der Produktion |
+| `release_year` | Veröffentlichungsjahr |
+| `release_month` | Veröffentlichungsmonat |
+| `maturity_rating` | Altersfreigabe des Titels |
+| `is_original` | Gibt an, ob es sich um eine Netflix-Originalproduktion handelt |
+| `is_franchise` | Gibt an, ob der Titel Teil einer Film- oder Serienreihe ist |
+| `runtime_min` | Laufzeit in Minuten |
+| `num_seasons` | Anzahl der Staffeln |
+| `star_power` | Kennzahl für die Bekanntheit bzw. Star-Power der Besetzung |
+| `budget_musd` | Produktionsbudget in Millionen US-Dollar |
+| `marketing_musd` | Marketingbudget in Millionen US-Dollar |
+| `imdb_rating` | IMDb-Bewertung des Titels |
+| `social_buzz_k` | Kennzahl für die Aufmerksamkeit in sozialen Medien |
+| `views_28d_m` | Aufrufe innerhalb der ersten 28 Tage in Millionen |
+| `weeks_in_top10` | Anzahl der Wochen in den Top 10 |
+| `top10_hit` | Gibt an, ob der Titel als Top-10-Hit eingestuft wurde (0 = Nein, 1 = Ja) |
 
-**What data does each instance consist of?**
-21 columns: identifiers (title_id, title), features, outcome columns (views_28d_m, weeks_in_top10, top10_hit).
+## 3. Wichtige Variablen der Analyse
 
-**Is there a label or target?**
-Yes. `top10_hit` is binary (26.2% positive); `views_28d_m` is continuous and right-skewed (log-transform recommended).
+Für die Untersuchung des Erfolgs von Netflix-Titeln stehen insbesondere folgende Variablen im Mittelpunkt:
 
-**Missing data?** None.
+- **`genre`** – Zur Untersuchung der Erfolgsquoten verschiedener Genres.
+- **`budget_musd`** – Zur Analyse des Zusammenhangs zwischen Produktionsbudget und Erfolg.
+- **`imdb_rating`** – Zur Untersuchung der Bewertungen erfolgreicher und nicht erfolgreicher Titel.
+- **`social_buzz_k`** – Zur Analyse des Zusammenhangs zwischen Social-Media-Aufmerksamkeit und Erfolg.
+- **`views_28d_m`** – Zur Untersuchung der Aufrufzahlen.
+- **`top10_hit`** – Zentrale Zielvariable zur Unterscheidung zwischen erfolgreichen und nicht erfolgreichen Titeln.
 
-**Recommended splits:** random stratified split on `top10_hit`; rows are independent.
+## 4. Ziel der Datennutzung
 
-## Collection Process
+Ziel der Analyse ist es, mögliche statistische Zusammenhänge zwischen den Eigenschaften eines Netflix-Titels und seinem Erfolg in den Top 10 zu identifizieren.
 
-**How was the data created?**
-Synthetically generated with NumPy/pandas (seed 1601). A latent quality variable and context variables drive the features; outcomes are derived with logistic / log-normal links plus noise. `top10_hit` = 1 if the title stayed in the Top 10 for 4+ weeks.
+Dabei werden verschiedene Methoden der explorativen Datenanalyse (EDA) sowie statistische Visualisierungen eingesetzt.
 
-## Preprocessing
+## 5. Hinweise zur Datenqualität und Interpretation
 
-None. Data is generated in its final format.
+- Der Datensatz wird auf Kaggle als synthetisch beschrieben.
+- Die enthaltenen Werte sind daher nicht als tatsächliche Netflix-Nutzungsdaten zu interpretieren.
+- Korrelationen zeigen statistische Zusammenhänge, beweisen jedoch keine Ursache-Wirkungs-Beziehungen.
+- Die Variable `weeks_in_top10` beschreibt eine bereits eingetretene Erfolgsdauer und ist deshalb bei der Untersuchung unabhängiger Erfolgsfaktoren gesondert zu betrachten.
 
-## Uses
+## 6. Datenquelle und Lizenz
 
-**Suitable:** teaching, benchmarking, notebooks, EDA practice, evaluating leakage-awareness.
-**Not suitable:** drawing conclusions about real titles, real-world forecasting, or commercial decisions.
+**Originalquelle:** [Kaggle – What Makes a Netflix Show a Hit? 6,000 Titles](https://www.kaggle.com/datasets/vedauv/what-makes-a-netflix-show-a-hit-6000-titles)
 
-## Limitations
-
-Relationships are programmatic and cleaner than real-world data. Names are random and not real. Outcome columns are deterministic-ish functions of the latent variables, so do not use them as features for `top10_hit`.
-
-## Distribution and License
-
-CC0 Public Domain.
-
-## Maintenance
-
-Maintained by the author on Kaggle (vedauv).
+Informationen zu Lizenz, Herkunft und weiteren Details sind der Originalseite des Datensatzes zu entnehmen.
